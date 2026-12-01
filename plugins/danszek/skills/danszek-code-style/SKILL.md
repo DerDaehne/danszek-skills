@@ -31,7 +31,7 @@ license: CC-BY-4.0
 - Assert produced results, not the constant the code reads; assert the state before the change and environment premises (locale, time zone, clock, font) first.
 - Clean up in `finally`; reset shared state per test; stub service starts; test handler return values.
 - Timing: reproduce the real event order and upstream path; wait for completion events, never time; prove a race with a test failing on unchanged code, widening its window (many readers, forced values, SIGSTOP/SIGCONT); fix a flaky pattern suite-wide.
-- Flaky or timing-dependent tests, races, ports, units a test cannot create, scripted edits: read `references/situational.md`.
+- Flaky or timing-dependent tests, races, ports or parallel implementations, input limits, units a test cannot create, scripted edits: read `references/situational.md`.
 
 ## Commits and reports
 - One logical change per commit; honest types (`test:` tests only, `fix:`/`feat:` code); ticket reference only at the end of the subject.

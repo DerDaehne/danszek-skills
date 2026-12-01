@@ -28,6 +28,11 @@ Read when a test is flaky or timing-dependent, a race is suspected, code is port
 - Derive an amount from what it acts on, not from a multiple of an unrelated unit.
 - Before deleting a guard that survives its own mutation, build the uneven case it may exist for (one of several parts alone).
 
+## Input and parity
+- Classify input before checking limits: lines the format ignores (blank, comments) are skipped before any capacity or length check, or a trailing comment reports "too many entries".
+- A validation check is no wider than the conversion behind it: a digit test that accepts non-ASCII digits in front of an ASCII-only parser turns a coded error into a crash.
+- Two implementations of one behaviour (a port, bindings, a CLI beside its library): run both on the same inputs, line endings and character classes included, and diff before claiming they match.
+
 ## Scripted edits
 - Edit code containing regexes or `$` with an exact-replacement tool; substitute literally (`replace` may interpret `$&`).
 - Conflict resolution by script: check the called tools exist, inspect each hunk, grep for markers afterwards.

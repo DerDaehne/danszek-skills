@@ -93,6 +93,9 @@ into its system prompt, project instructions or `AGENTS.md`. Keep the `descripti
 - One rule per bullet, dense, generic: no personal names, no project or company internals, no paths or hosts,
   and no rule tied to the stack it was learned on (state the lesson, at most with a neutral example).
 - Explain *why* only where the rule is not self-evident; prefer a concrete failure the rule prevents.
+- Give a rule a concrete anchor (a shape such as `while { if { } }`, one example line): in blind tests small models
+  acted on anchors, applied a bare term ("YAGNI", "atomic commits") loosely and a closed list ("only example.com")
+  too literally.
 - Frontmatter holds only `name`, `description` and `license`: claude.ai uploads and the Skills API reject
   Claude-Code-only keys such as `argument-hint` or `disable-model-invocation`. Descriptions say what the
   skill does and when to use it, in the third person, under 1,024 characters, without `: ` (it breaks YAML).
