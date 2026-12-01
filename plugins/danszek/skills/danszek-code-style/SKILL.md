@@ -6,59 +6,41 @@ license: CC-BY-4.0
 
 # Code style
 
-## Core
-- **Readable code over comments.** Intent through names, small well-named functions, explicit types and plain control flow. A few more lines following best practice beat one dense line plus a comment.
-- **Shallow nesting:** at most 2 levels of nested blocks inside a function, 3 only as a justified exception — flatten with early returns, guard clauses and extracted functions.
-- **Short functions:** a function fits on one normal screen (about 40 lines); longer → split into well-named steps. Enforce both with a linter (e.g. `max-depth`, `max-lines-per-function`) rather than by review alone.
-- **Comment only what code cannot say:** a non-obvious *why*, a workaround (name the cause), a security or concurrency invariant, a deliberate simplification marked with its limit and upgrade path. One short line.
-- **No comments that** restate code, narrate changes ("now uses…", "fixed…") or reference tickets, decision records or planning content. History belongs in commit messages, knowledge in documentation.
-- **Doc comments only for non-obvious contracts** (units, side effects, thrown errors, invariants), one sentence. When a contract changes, update the doc of every function involved.
-- **One repository language** for identifiers, comments, test names, commit messages and docs. User-facing strings follow the product language and stay grammatically correct.
-- Models imitate the surrounding code more than written rules: keep the repository language even where old code deviates.
-- **Derive, don't store:** never add persistent state (marker files, name suffixes, extra columns) to make a test pass when the fact can be derived from data you already have.
-- **Lean means no unneeded features or abstractions — not dense code.** No speculative defensive branches: protect only against what can happen in the actual concurrency model. A guard that survives its own mutation is often unneeded (a zero-length animation ends at once anyway): delete it rather than keep it alive with a test. Before deleting, build the uneven case it might exist for (one of several parts hidden alone): only that case separated "act while hidden" from "act when shown".
-- Derive an amount from what it acts on, not from a fixed multiple of an unrelated unit: such a delta once cut more than the thing had.
+## Code
+- **Intent in code, not comments:** names, small functions, explicit types, plain control flow; several plain lines beat one dense line.
+- **Nesting ≤ 2** per function: `while { if { } }` is the limit (3 only with a stated reason); use guard clauses, early returns, extracted functions.
+- **Functions ≤ ~40 lines**, split into named steps; enforce both limits with a linter where one exists.
+- **Lean:** no unrequested features, options, abstractions or defensive branches; guard only what the real concurrency model allows. A fix changes only what it needs, keeping public names, signatures and error types; report other findings.
+- **Derive, don't store** facts the data already holds (no marker files, name suffixes, extra columns).
+- **One language** (the repository's) everywhere; user-facing text follows the product language.
 
-## Tests
-- Test names are sentences describing behaviour.
-- A bug fix starts with a test that fails on main.
-- Existing tests are specification: changing an existing expectation needs an explicit reason in the commit message — never adapt a test just to make new behaviour pass.
-- **Every new test must fail against a mutant of the invariant it names** — run that mutant before reporting. (Classic trap: capturing the expected list before creating the data, so the assertion compares against an empty list and is always green.)
-- **Assert the premise** when it depends on the environment (text width with the installed font, screen size, locale, time zone, clock): a test about truncation first asserts that the text is truncated, so a font change fails loudly at the premise.
-- Assert the produced result, not the constant the code reads; a test that compares with the same constant cannot catch a wrong one.
-- Assert the state before the change too: an integration test that checks only the state afterwards also passes on the old code.
-- **Reproduce the real event order.** Log the order the real source delivers events (which handler runs first, which loop turn each arrives in) before trusting a suspected cause or swapping a state flag: tests that simulated the assumed order all passed while the real bug stayed, and a flag that looked right flipped before the old handler ran. Deliver events in separate loop turns when the source does (a debounce or deferred call hid a stale value when the setup sent them in one), and drive a feature through its real upstream chain (the request through the real dispatcher, the value from the real service) rather than the component's setters.
-- **Prove a race with a small test that fails on the unchanged code,** not by reasoning about the order of events. When input can arrive before an asynchronous system answers, compare a new request with the last request you made, not with the system's current state. Why: that state may not have caught up yet.
-- An object scheduled for destruction can linger until the event loop runs: check the object's own end state, not its absence from a list.
-- A bug with two triggers gets one test per trigger: each mutant once caught only one of them.
-- Test a key or event handler's return value (consumed or passed on), not only the state it changes.
-- **Ports:** run the original source in a small harness for the expected values; find inputs where candidates tie or round on .5 before writing the tests, not after the review.
-- When the unit you change cannot be instantiated in a test at all (a type the harness cannot create), test the pieces on either side and name the glue that only lint, review and a live check cover. Search the repository for an earlier guard of that kind first; a small source-level check with its own mutation probe can guard the one property that carries the decision (brittle to reformatting, so keep it to that one).
-- Behaviour without an optional dependency is tested by running the same tests a second time with that dependency removed.
-- Put identity and lookup choices (which owner, which window, which record) into a function tests can call with stand-ins, and keep at least one test through the real lookup path; a test that hands the looked-up object in directly misses a broken lookup.
-- When the unit runner cannot load the real framework or service, drive real instances over their own interface (IPC, HTTP, CLI) from a script. Keep socket paths short: Unix socket paths are limited to about 108 bytes, and a long temp dir made IPC fail without a clear error.
-- A flaky test is reproduced under synthetic load until it fails reliably, then made to wait for the event it needs, never for more time. A rare race shows faster when you widen its window than under load alone: many independent readers spread their read moments over it (load alone hit about 1 % of runs, 30 readers about 90 %), or a probe sets the near-miss value by hand (a stress loop hit it 0 times in 20). A runner that stops the test process at random points (SIGSTOP/SIGCONT) reproduces load-only timing bugs better than CPU stress; a rare crash that vanishes under a debugger shows when many instances run under load without it and the system's core dumps are read afterwards. Measure the failure rate before the fix so the rate after compares, and try several event orderings inside a race probe before calling the race untestable.
-- **Wait for the event, not for time or a value.** A fuzzy "wait until value equals X" passes while a change is still in its last step, and a busy flag also falls for a moment on a restart: wait for the operation's own completion event. Read "from zero" values synchronously right after the trigger; a polling check reads them part-way. Two snapshots taken at different moments after creation diff on whatever is still loading: wait on that state in both. After one timing flake, sweep the suite for the same shape (a fixed wait or a fuzzy compare followed by a strict check) and convert them in one go; three such flakes surfaced one by one in a week.
-- A wait for something produced only on demand (a redraw, a flush) requests it, or a wait where nothing changes runs to its full timeout; give every wait helper a timing check on a negative case.
-- **Hermetic tests:** a call that starts or activates a service (a retry that "starts the daemon") sits behind a replaceable function that tests stub; an isolated setup can still start services installed on the host. An injected-input test that does nothing may run in a harness that never passes that input kind on: look at the target's state first, then read where input is intercepted, before debugging your own code. Test input routing through the same path real input takes; test helpers may inject below it.
-- **Captured output:** look at one capture by eye before building assertions on it (a capture helper may not return what the user sees). A fit or tolerance gets measured bounds at both ends of its range, or it absorbs the error it should catch. After a hot swap, confirm the new code runs (a log line, a probe call) before comparing before and after.
-- Clean up in `finally`, including inside helpers (child processes, servers, temp dirs, timers), and release shared resources at the start of each test too: runners may order tests alphabetically, not as written. Skip permission-based tests when running as a privileged user.
-
-## Commits
-- Small commits; honest types (`test:` only tests, `fix:`/`feat:` code changes); a ticket reference only at the end of the subject.
+## Comments
+- Only what code cannot say: a non-obvious why, a workaround's cause, a security or concurrency invariant, a simplification's limit. One line. Never restate code, narrate changes or cite tickets.
+- Doc comments only for non-obvious contracts (units, side effects, errors, invariants): **one sentence**, updated with the contract.
 
 ## Errors
-- Stable code + one-line message + concrete way out, true for **every** case that reaches it (derive from the error's operation and path instead of hard-coding one scenario).
-- Nothing secret in errors, logs or events.
+- Stable code + one-line message + concrete way out: `CONFIG_UNREADABLE: cannot read app.toml: permission denied; fix the file mode or pass --config PATH`.
+- Each cause (input, I/O, memory, caller) gets its own code and a way out true for every path reaching it. Nothing secret.
+
+## Tests
+- Names are behaviour sentences (`test_expired_token_is_rejected`); assert everything the name claims.
+- Data: example.com, 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24, 2001:db8::/32, even when a ticket quotes real values.
+- Test every behaviour you add or change, error paths and the program's exit status and stderr included.
+- Bug fix: a failing test first, one per trigger. Existing tests are specification: change one only with a reason in the commit.
+- Every new test must fail on a mutant of its invariant: break the code, run, restore. Trap: expected values captured before the data exists.
+- Assert produced results, not the constant the code reads; assert the state before the change and environment premises (locale, time zone, clock, font) first.
+- Clean up in `finally`; reset shared state per test; stub service starts; test handler return values.
+- Timing: reproduce the real event order and upstream path; wait for completion events, never time; prove a race with a test failing on unchanged code, widening its window (many readers, forced values, SIGSTOP/SIGCONT); fix a flaky pattern suite-wide.
+- Flaky or timing-dependent tests, races, ports, units a test cannot create, scripted edits: read `references/situational.md`.
+
+## Commits and reports
+- One logical change per commit; honest types (`test:` tests only, `fix:`/`feat:` code); ticket reference only at the end of the subject.
+- Report commands and output verbatim: no trimming, "...", placeholders or unchecked claims.
 
 ## Hygiene
-- Follow the file's indentation; prefer a formatter check over manual care. Run a formatter only on the hunks you changed, or read its diff: another version reformats untouched code.
-- In scripted conflict resolution, check the tools you call exist (a missing interpreter left markers that were committed), look at each hunk before deleting exact lines, and grep for markers afterwards. Anchor scripted edits on text, not line numbers: an insert above shifts every later number.
-- Match the one field you mean in structured input, not its raw text: a regex over a whole JSON event also fires on a description that mentions the command.
-- **Check the diff after every scripted edit.** Edit code that contains regexes or `$` with an exact-replacement tool; substitute file contents literally (some replace functions interpret `$&` or `` $' `` in the replacement — in JavaScript `split(a).join(b)` is literal, `replace` is not). A one-liner with an unlucky delimiter once mangled a whole file.
-- **A script that runs inside a tool with its own macro or escape layer** (a packaging spec, a template engine, a CI file): check the expanded result with that tool's own expander, and prefer forms without backslashes. Why: counting escapes by eye fails, and the error shows only at the last stage.
-- Lint the files you changed directly and read the exit status or machine-readable output: a check that stops at the first warning elsewhere hides yours, and one linter's text output stayed silent while it exited non-zero.
-- Report test names, outputs and file lists exactly as they appear — never paraphrase from commit subjects.
-- New dependencies only with a justification; standard library → platform → package.
-- Public repositories carry no personal names, e-mail addresses, paths, hostnames, credentials, hardware details or internal planning references — including commit metadata.
-- Examples use documentation ranges and names (192.0.2.0/24, 2001:db8::/32, example.com) — never a realistic private address, which privacy scans rightly flag.
+- Dependencies: standard library → platform → package, each justified. Format only changed hunks.
+- Scripted edits: anchor on text, replace literally, check the diff. Lint changed files directly; trust the exit status.
+- Public repositories: no personal names, e-mails, paths, hostnames, credentials or internal references, commit metadata included.
+
+## Before reporting
+Tests green; each new test killed its mutant; nesting ≤ 2, functions ≤ 40 lines; every comment, error path and test value checked against these rules.
