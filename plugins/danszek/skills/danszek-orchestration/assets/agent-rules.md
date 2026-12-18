@@ -49,6 +49,6 @@ Paste the blocks below verbatim into every agent brief, after the brief-specific
 
 ## Report
 - Say what you could not do (no tool for it, blocked, out of time). Never describe a result you did not observe; a check you were asked for and did not run is named as not run.
-- If a safety guard blocks one of your actions, report the facts and stop; do not ask anyone to run it for you.
+- If a safety guard blocks one of your actions, report the facts and stop; do not ask anyone to run it for you, and never re-run the blocked command inside a script, wrapper or alias: several agents did, harmless in content, but it bypasses the guard. A pattern you need permanently is proposed to the orchestrator as an allowed form.
 - Reports the ticket relies on go into the ticket (comment or attachment), never only into a scratch file.
 - End with a short **Retro** section: tool friction and generic lessons, one line each.
