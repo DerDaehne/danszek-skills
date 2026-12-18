@@ -29,6 +29,7 @@ license: CC-BY-4.0
 - Bug fix: a failing test first, one per trigger. Existing tests are specification: change one only with a reason in the commit.
 - Every new test must fail on a mutant of its invariant: break the code, run, restore. Trap: expected values captured before the data exists.
 - Assert produced results, not the constant the code reads; assert the state before the change and environment premises (locale, time zone, clock, font) first.
+- Assertions compare primitives (text, booleans, ids, counts), never a UI node or framework object: `expect(element)` failing printed the whole component graph, 1.4 GB of memory and 675 MB of output in 5 s for a 40-field form. Enforce it with a type-level guard on the assertion function (nodes only allow "is defined") plus a check file of expected compile errors, so deleting the guard fails the type check.
 - Clean up in `finally`; reset shared state per test; stub service starts; test handler return values.
 - Timing: reproduce the real event order and upstream path; wait for completion events, never time; prove a race with a test failing on unchanged code, widening its window (many readers, forced values, SIGSTOP/SIGCONT); fix a flaky pattern suite-wide.
 - Flaky or timing-dependent tests, races, ports or parallel implementations, input limits, units a test cannot create, scripted edits: read `references/situational.md`.
