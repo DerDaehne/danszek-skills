@@ -53,7 +53,7 @@ Practically all work is done by agents; the human and the orchestrator only stee
 - When several planning agents work in the same area, tell each about tickets the others just created or split — otherwise they re-specify the same scope.
 
 ## Every agent brief contains
-- **The standard rules from [assets/agent-rules.md](assets/agent-rules.md), pasted verbatim** (authority, privacy, git and processes, tests, park protocol, report and Retro). Keep the project's copy in one durable file and paste from it: a workaround added only to the newest prompts left an earlier agent without it, and it failed a whole gate for a known cause. Never shorten a binding rule to save budget: "never read the private file" was read as permission to link it.
+- **The standard rules from [assets/agent-rules.md](assets/agent-rules.md), pasted verbatim** (authority, privacy, git and processes, tests, shared browser, shared notes, park protocol, report and Retro). Keep the project's copy in one durable file and paste from it: a workaround added only to the newest prompts left an earlier agent without it, and it failed a whole gate for a known cause. Never shorten a binding rule to save budget: "never read the private file" was read as permission to link it.
 - Repository, worktree command, dependency install, the command wrapper to use.
 - Which guide files to read first; the role comes from the board column.
 - Areas owned by parallel agents (do not touch).
