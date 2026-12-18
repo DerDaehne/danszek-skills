@@ -47,6 +47,7 @@ Practically all work is done by agents; the human and the orchestrator only stee
 - **Check blocking predecessors yourself before spawning a developer**; an agent that correctly stops on a blocker still costs a spawn. Also check how old the refinement is: a ticket refined days ago, while the files it names changed since, goes to a short re-check first instead of a developer.
 - Files are not always disjoint (shared layout, shell, store). Then **fix the merge order up front**: the second reviewer reviews in parallel but merges only after the first has landed, rebasing and re-running all gates and the end-to-end check.
 - **Tickets of one epic that share test files collide on every rebase:** serialize them or merge each as soon as it is reviewed; resolve test conflicts semantically, never by picking a side blindly.
+- **A resource only one agent can use at a time (one dev-server port, a device) is handed out by you, by message, critical path first** ("port 8080 is yours"). Until then agents do code, gate and probes; the server starts only after the message. Agents told to "check and wait" queued three deep: a reviewer on the critical path waited 25 minutes and parked with its live check unrun; with the hand-out the next round had no waiting.
 - When several planning agents work in the same area, tell each about tickets the others just created or split — otherwise they re-specify the same scope.
 
 ## Every agent brief contains

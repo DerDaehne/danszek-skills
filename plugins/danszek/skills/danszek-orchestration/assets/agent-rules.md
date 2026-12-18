@@ -34,6 +34,11 @@ Paste the blocks below verbatim into every agent brief, after the brief-specific
 - A fix for a review finding is checked by running the reviewer's probe exactly as written, not only the suite: the suite was green once while the probe was not.
 - Run your checks after your last commit, and report test names, counts and outputs exactly as printed.
 
+## Shared browser
+- Only for agents that share one browser pane. Open your own tab and pass its tab id on every call; check the page origin before typing.
+- Never navigate, type into or close a tab you did not create, and never change local storage or cookies you did not create: an agent deleted another session's saved login token, which could not be restored.
+- Judge ownership, not names: a rule "never use the tab named X" collided with a tab the agent's own preview had created under that name.
+
 ## Shared notes
 - In a long shared note, append or replace one section; never resend the whole body. Keep a copy before any destructive write, restore only from that exact copy, and compare byte for byte afterwards.
 
