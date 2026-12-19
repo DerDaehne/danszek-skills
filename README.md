@@ -13,6 +13,7 @@ working style, communication style and review culture, kept generic and free of 
 | `danszek-orchestration` | running frontier subagents and local models through a board safely (agent-rules template included) |
 | `danszek-prioritization` | an orchestrator's long-range priorities: one global plan, ranking by cost of delay, interjected requests priced in before they start, long-term goals guarded (plan template included) |
 | `danszek-code-style` | writing or reviewing code humans must understand by reading |
+| `danszek-testing` | designing tests that fail when the behaviour breaks, proving a fix or a performance claim, triaging flaky and CI-only failures and divergence between build paths |
 
 Each skill is a folder with a `SKILL.md` (YAML frontmatter `name`, `description` and `license`, then
 instructions) — the open [Agent Skills](https://agentskills.io/specification) layout, understood by Claude and
@@ -20,7 +21,7 @@ by OpenAI's ChatGPT/Codex. Longer material sits beside it in `references/` (read
 and `assets/` (templates). The repository ships no executable scripts or hooks: everything is text you can read.
 
 In Claude Code the plugin also brings a **reviewer subagent**, `danszek:reviewer`, which preloads
-`danszek-review` and `danszek-code-style` and reviews work in its own context: ask for it by name ("have the
+`danszek-review`, `danszek-code-style` and `danszek-testing` and reviews work in its own context: ask for it by name ("have the
 danszek reviewer check this branch") or with `@agent-danszek:reviewer`.
 
 It also brings the command **`/danszek:retro`** (Claude Code only): it runs the retrospective procedure from

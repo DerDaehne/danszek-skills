@@ -23,8 +23,9 @@ A human decides faster and better on what they can see. Words like "subtle", "sn
   - **the options side by side,** at real size, in the states that matter (light/dark, narrow width, focus, empty and full);
   - **the recommendation first and marked,** with a one-line reason. A recommendation that rests on a number (a gap, a duration, a width) shows that number measured or modelled, not argued: a faithful model on the page contradicted a recommendation built on reasoning alone.
 - **Options stay within the design system's own limits** (maximum widths, duration caps): a chosen mock that quietly broke such a limit had to be redrawn after it was built.
+- **An option that departs from the design system is marked "needs a design-system change",** not shown as forbidden, when it serves the product better; file the change as a platform-neutral proposal. Rules so strict that they leave no room for new components make every product look the same.
 - **The dense case,** not only a sparse mock: a stagger formula picked from a sparse mock let rows overtake each other on a populated screen and ran 524 ms instead of 340.
-- **Motion** plays on demand with a replay and a slow-motion control (e.g. a quarter of the speed); a looped animation hides where it starts and ends.
+- **Motion** plays on demand with a replay and a slow-motion control (e.g. a quarter of the speed); a looped animation hides where it starts and ends. Draw a new motion next to the comparable existing ones (duration, curve, distance): motions that run or feel at different speeds read as a flaw even when each value comes from a token.
 - **Gestures** (drag, swipe, pull) get a slider that scrubs the progress, so every intermediate frame can be inspected.
 - Picks: one choice per decision id plus an optional free-text note, and a visible "answered / open" state per section.
 
@@ -51,13 +52,13 @@ A human decides faster and better on what they can see. Words like "subtle", "sn
 ## Before publishing (the orchestrator, not only the page agent)
 1. Run the byte-identity check yourself.
 2. Read the whole page: everything except the inlined design system is the agent's own drawing and can be wrong.
-3. Render it (light, dark, narrow) and look at every section; play every motion.
+3. Render it (light, dark, narrow) and look at every section; play every motion. If you cannot open the hosted page, read its full source instead and say that it was not rendered.
 4. Check every citation and every quoted rule against its source.
    Take the list of citable files from the source project itself, not a hand-made list, before trusting a line-number remap, and check that every moved reference reads the same text at both versions.
 5. Privacy: the page is shareable; nothing private or internal belongs on it.
 
 ## After the human picked
 - Read the picks from the store, not from memory of the conversation; ask about any decision left open.
-- Record them on the ticket (decision id → choice + note, link to the page); the ticket, not the page, is the authority from then on.
+- Record them on the ticket (decision id → choice + note, link to the page); the ticket, not the page, is the authority from then on. Copy the chosen variant's full specification verbatim into the ticket and every brief, all its states included (hover, drag, focus): a shortened summary dropped one state's colour, and a whole pull request was built on the gap.
 - A note that changes an option is a refinement: fold it into the ticket and say which sub-decision you took on your own.
 - File the design-system gaps the page named, and keep the affected part out of Ready until they are answered.

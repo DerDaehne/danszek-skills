@@ -1,6 +1,6 @@
 {
   "name": "danszek-skills",
-  "description": "Agent skills for orchestrating AI agents on a ticket board: core working style, collaboration, refinement, review, decision pages, orchestration, prioritisation and code style.",
+  "description": "Agent skills for orchestrating AI agents on a ticket board: core working style, collaboration, refinement, review, decision pages, orchestration, prioritisation, code style and test design.",
   "owner": {
     "name": "danszek"
   },
@@ -8,7 +8,7 @@
     {
       "name": "danszek",
       "source": "./plugins/danszek",
-      "description": "Eight skills distilled from agent-driven development practice: core working style, collaboration, refinement, review, decision pages, orchestration, prioritisation, code style; plus a reviewer subagent and a retro command for Claude Code."
+      "description": "Nine skills distilled from agent-driven development practice: core working style, collaboration, refinement, review, decision pages, orchestration, prioritisation, code style, test design; plus a reviewer subagent and a retro command for Claude Code."
     }
   ]
 }

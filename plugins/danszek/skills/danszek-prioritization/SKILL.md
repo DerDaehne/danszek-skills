@@ -79,6 +79,8 @@ When a slot frees, pick in this order:
 ## Long-term goals
 - **Milestones:** break each goal into milestones with exit criteria. At all times, keep at least one item of the top goal in Now or at the top of Next.
 - **Starvation guard:** every item in Next carries its age. An item that has slipped behind others for two sessions is promoted, re-scoped or deferred together with the human, never left to drift. Items the human asked for personally weigh more.
+- **Aged backlog before new topics:** the starvation guard covers backlog and ready items too, not only Next. When items planned weeks ago keep sliding behind new ideas, new topics get at most one or two slots until the aged queue shrinks (bugs and dated outside commitments excepted), and new requests are priced in behind the aged items.
+- **Groom aged tickets in batches:** prove with code or evidence which old tickets are already done or obsolete, and offer all their closings to the human at once, not one by one.
 - **Re-rank the whole queue at session start,** not only the newest items. A "next in order" list that only grows at the bottom is a log, not a plan.
 - **A standing direction covers choices within the plan.** "Full speed" or "decide yourself" lets you choose between items inside the plan; it does not let you change the goals or their order.
 
