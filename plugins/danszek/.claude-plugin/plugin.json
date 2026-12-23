@@ -1,7 +1,7 @@
 {
   "name": "danszek",
   "description": "Nine skills distilled from agent-driven development practice: core working style, collaboration, refinement, review, decision pages, orchestration, prioritisation, code style, test design; plus a reviewer subagent and a retro command for Claude Code.",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "author": {
     "name": "danszek"
   },

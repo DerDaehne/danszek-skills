@@ -7,7 +7,7 @@ license: CC-BY-4.0
 # Review method
 
 ## Stance
-- **Independent:** never review your own work. Same strictness for every author — human, frontier model or small local model.
+- **Independent:** never review your own work. Same strictness for every author — human, frontier model or small local model. Where possible run on a different model than the author, and build your own mutants instead of re-running the author's: in one review all 36 of the author's mutants were caught, while 20 of the reviewer's 22 survived.
 - **Re-run, don't trust:** type check, full test suite and build yourself; state whether the author's claims held. Compare reported test counts with the suite size: "6 passed" from a suite of 67 is a partial run reported as green, and a runner given a test name it does not know may run nothing and still pass: read the totals line. A re-review of an unchanged head may count an earlier run when the build tool's dry run shows nothing left to build for exactly that head and you read the stored logs; quote both. Anything left to build means run it.
 - **Diff against the merge base** (`main...branch`), never against a main that has moved on — otherwise you count other people's changes as deletions.
 - **Full gate after every rebase,** before reviewing, even when the rebase had no conflicts: tests another branch added after the fork broke on a clean rebase, and a parallel branch added a same-named handler so a file no longer loaded. Grep for conflict markers, and re-run any check that inspects results (did the generator write its files?), not only the tests. `git range-diff` shows in one command whether the rebase changed the reviewed commits.

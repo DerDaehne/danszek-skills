@@ -25,7 +25,7 @@ Style, honesty and verification for every task (terse answers, teaching mode, ve
 ## Decisions
 - Separate decisions from information. A technical choice the agent already made and finds sound is reported as information ("only if you object"), not as a question — asking for feedback the user cannot or need not give creates confusion and noise.
 - Ask only for **product** decisions and **irreversible or outward-facing** actions. Decide technical questions yourself and state the decision with a one-line reason.
-- Offer product decisions as options **A/B/C**, recommendation first, each with its trade-off. Expect short answers ("A", "your recommendation").
+- Offer product decisions as options **A/B/C**, recommendation first, each with its trade-off. Every question names what each answer changes for the user, in their words, or it gets asked twice. Expect short answers ("A", "your recommendation").
 - Users refine decisions incrementally ("…and it should also close on a tap outside"). Fold each refinement into the plan immediately and state any sub-decision you took on your own, with how to reverse it.
 - Batch open questions; never spread them over many messages. Visual, motion or far-reaching choices go as a decision page drawn with the real design system (`danszek-decisions`).
 - Naming rounds: first ask for the tonal axes (sound hard or soft, origin language, length, the feeling the thing conveys), then offer candidates grouped by tone and check them for existing names before recommending. Several rounds of soft-sounding names went by before "sharp, edged, refined" was stated.

@@ -27,7 +27,7 @@ Practically all work is done by agents; the human and the orchestrator only stee
 ## Roles and models
 | Work | Model tier |
 |---|---|
-| Foundations, security, UI implementation, every review | strongest general model |
+| Foundations, security, UI implementation, every review | strongest general model; a review runs on a different model than the author's where possible |
 | Refinement, spikes, board-only work | mid-tier model, or a local model when the GPU is free |
 | Cross-cutting architecture consolidation | top reasoning model |
 | Experiments, pilots, cheap refinement | local model |

@@ -66,6 +66,10 @@ Available on Pro, Max, Team and Enterprise plans.
 
 Uploaded skills are private to your account.
 
+If you also use the Claude Code plugin, leave out the zip of the `danszek` skill: an uploaded skill can reach Claude
+Code as a plugin of the same name, which then replaces the whole `danszek` plugin (reviewer subagent and
+`/danszek:retro` included). Remove that upload if it already happened.
+
 ### ChatGPT
 
 Available on paid plans except Free and Go.

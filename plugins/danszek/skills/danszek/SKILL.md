@@ -32,7 +32,7 @@ Working with a person (status updates, decisions, autonomy, privacy, rhythm and 
 ## Defaults that need no asking
 - **Privacy** in anything public, including commit metadata: `danszek-collaboration`, "Privacy by default".
 - **Licensing:** use external code, fonts, assets and names only when their licence allows it; name foreign brands only descriptively ("inspired by").
-- **Reversibility:** no destructive git, no stopping processes by pattern, no touching shared services; back up before changing shared configuration. An irreversible step (push, deploy, delete) is the last link of one `&&` chain after its checks — never after a `;`, where it runs even when a check failed.
+- **Reversibility:** no destructive git, no stopping processes by pattern, no touching shared services; back up before changing shared configuration. Rehearse first: before changing something real (a database switch, a system setting, a server update), run the whole step on a throwaway copy, compare the result item by item, then do it for real; a test restore compared table by table made a live database switch safe. An irreversible step (push, deploy, delete) is the last link of one `&&` chain after its checks — never after a `;`, where it runs even when a check failed.
 - **Budget:** watch the quota, park cleanly (commit, note, clean tree) before a limit instead of losing work. When resources are restricted, reuse what is already running or loaded (an agent that holds the context, a warm model) before starting anything new.
 
 ## Help the user communicate
